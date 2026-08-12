@@ -1,0 +1,35 @@
+# Raw material. Lands here, gets processed into stack/, does not get committed.
+# Often contains budgets, personal data, contracts and audit material.
+# README.md explains the folder; GATHER.md is the gather list prompt 00 writes.
+_inbox/*
+!_inbox/README.md
+!_inbox/GATHER.md
+
+# Same rule for every function kit in a shared-repo umbrella.
+functions/*/_inbox/*
+!functions/*/_inbox/README.md
+!functions/*/_inbox/GATHER.md
+
+# The exchange folder (federated umbrella). Rollups and briefs travel through
+# it; they are carved deliverables, not repository content.
+exchange/
+
+# Anything you have marked restricted. See docs/safety.md.
+**/restricted/
+*.restricted.md
+
+# Working files
+.DS_Store
+Thumbs.db
+*.tmp
+~$*
+
+# Local AI tool state
+.claude/
+.cursor/
+.aider*
+
+# Exports — regenerate them, don't commit them
+exports/
+*.pdf
+!docs/**/*.pdf
